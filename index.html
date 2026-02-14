@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pour Muñequita 💖</title>
+
+<style>
+:root{
+  --bg1:#ff758c;
+  --bg2:#ff7eb3;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:"Segoe UI", sans-serif;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+
+/* 🌸 Coeurs en fond */
+.background-hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  overflow:hidden;
+}
+.bg-heart{
+  position:absolute;
+  top:110vh;
+  opacity:0;
+  color:rgba(255,255,255,.35);
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  15%{opacity:.6;}
+  100%{transform:translateY(-140vh);opacity:0;}
+}
+
+/* Carte */
+.container{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  background:rgba(255,255,255,.2);
+  backdrop-filter:blur(12px);
+  padding:50px;
+  border-radius:30px;
+  box-shadow:0 20px 60px rgba(0,0,0,.2);
+  max-width:500px;
+}
+
+h1{
+  color:white;
+  margin-bottom:30px;
+  font-size:26px;
+}
+
+button{
+  padding:12px 24px;
+  margin:10px;
+  border:none;
+  border-radius:999px;
+  font-size:17px;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.yes-button{
+  background:linear-gradient(135deg,#ff2e63,#ff7eb3);
+  color:white;
+}
+
+.no-button{
+  background:white;
+  color:#333;
+}
+
+/* ❤️ Écran final */
+.final{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:white;
+  text-align:center;
+  z-index:10;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .5s ease;
+}
+.final.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.final-card{
+  max-width:700px;
+  padding:40px;
+  border-radius:30px;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);
+  animation:fadeUp .5s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{transform:translateY(20px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+.final h2{
+  white-space:pre-line;
+  font-size:34px;
+  line-height:1.3;
+}
+
+/* bouton suivant */
+.next-button{
+  margin-top:30px;
+  background:white;
+  color:#ff2e63;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-hearts" id="bgHearts"></div>
+
+<div class="container" id="card">
+  <h1>Muñequita, veux-tu être ma Valentine ? 💖</h1>
+  <button class="yes-button" onclick="handleYesClick()">Oui 🥰</button>
+  <button class="no-button" onclick="handleNoClick()">Non 😅</button>
+</div>
+
+<div class="final" id="final">
+  <div class="final-card">
+    <h2 id="finalText">
+💖✨ Tu vois que c'était facile 💕💘
+
+Bonne Saint Valentin 💝💞
+
+Je t'aime ❤️❤️❤️
+    </h2>
+
+    <button class="next-button" id="nextBtn" onclick="nextMessage()">
+      Suivant 💫
+    </button>
+  </div>
+</div>
+
+<script>
+let messageIndex=0;
+
+const messages=[
+"T’es sûre, Muñequita ? 🥺",
+"Réfléchis encore un peu 💕",
+"Je promets de te faire sourire 😌",
+"Allez… dis oui ❤️",
+"Dernière chance 😏"
+];
+
+function handleNoClick(){
+  const noButton=document.querySelector('.no-button');
+  const yesButton=document.querySelector('.yes-button');
+
+  noButton.textContent=messages[messageIndex];
+  messageIndex=(messageIndex+1)%messages.length;
+
+  const currentSize=parseFloat(getComputedStyle(yesButton).fontSize);
+  yesButton.style.fontSize=(currentSize*1.15)+"px";
+}
+
+function handleYesClick(){
+  document.getElementById("card").style.display="none";
+  document.getElementById("final").classList.add("show");
+}
+
+function nextMessage(){
+  const text=document.getElementById("finalText");
+  const btn=document.getElementById("nextBtn");
+
+  text.textContent=
+"💞 On continuera à bâtir les fondations de notre futur empire 💫\n\nTu verras, il y a une vie qui nous attend ❤️✨";
+
+  btn.style.display="none";
+}
+
+/* Génération coeurs */
+const bg=document.getElementById("bgHearts");
+const hearts=["❤️","💖","💕","💗","💓","💞"];
+
+function spawnHeart(){
+  const span=document.createElement("span");
+  span.className="bg-heart";
+  span.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+  span.style.left=Math.random()*100+"vw";
+  span.style.fontSize=(20+Math.random()*35)+"px";
+  span.style.animationDuration=(6+Math.random()*6)+"s";
+  bg.appendChild(span);
+  setTimeout(()=>span.remove(),12000);
+}
+
+setInterval(spawnHeart,600);
+</script>
+
+</body>
+</html>
